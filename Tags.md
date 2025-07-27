@@ -1,4 +1,3 @@
-# Tags Documentation
 Similar to [OpenStreetMap](https://wiki.openstreetmap.org/wiki/Map_features).
 
 The same tag might have a different meaning for different types of files. E.g. size or style can imply different meanings for a map or an engine.
