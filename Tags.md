@@ -24,23 +24,10 @@ Clients must make sure they handle the data safely. For example web clients must
 
 We plan to have some automated attempts at sanitization but **the data must not be trusted**.
 
-# `release_date`
-- The date at which the file was publicly released.
-- The exact release date might not be known, so it is allowed to specify just a year or year & month.
-- The exact release date might be hard to determine. We don't care about time zones. Try to use an official date, e.g. from a readme or a website where the - release happened.
-- The release date might be unknown for a package.
-- Optional, may not exist
-- Maybe only appear once, not multiple times
-- Allowed values
-  - `YYYY`
-  - `YYYY-MM`
-  - `YYYY-MM-DD`
-- Examples
-  - `1998`
-  - `2000-04`
-  - `2021-12-31`
+# Main tags
+These tags should exist for pretty much every package.
 
-# `author`
+## `author`
 - A author of the file, e.g. a mapper, a programmer or an artist.
 - Best use the name of the artist as they used at the time of the release.
 - Do not use a person's real name unless they used it in a readme file of the package, use it as their handle or explicitly expressed a wish for it to be used.
@@ -49,43 +36,21 @@ We plan to have some automated attempts at sanitization but **the data must not 
 - Optional, may not exist
 - May appear multiple times, so that a package can have multiple authors
 - Allowed values
-  - Any printable characters?
+  - Any printable characters plus space
 - Examples
   - `czg`
   - `Foo "baz" BaR`
   - ``<[666]/`\*@‽>``
   - `😇^`
 
-# `author:ROLE`
-TODO
-e.g. `author:music=foo`, `author:models=bar`, `author:story=baz`
-
-# `title`
-TODO
-- May only appear once, not multiple times
-- Allowed values
-  - Any printable characters?
-- Examples
-  - `foo`
-  - `Foo "baz" BaR`
-  - ``<[666]/`\*@‽>``
-  - `😇^`
-
-# `title:alternative`
-TODO
-- May appear multiple times, so that a package can have multiple alternative titles
-- Allowed values
-  - Any printable characters?
-- Examples
-  - `foo - the fooing`
-  - `Foo legacy`
-
-# `filename`
+## `filename`
 - A filename is or was publicly used for the file.
 - Sometimes people release files with multiple filenames, e.g. foo\_v123.zip and  foo.zip for convenience and easy linking. We want to archive all those names.
 - Sometimes third parties rename files. We also want to archive those names.
 - Do not invent new filenames.
 - Use the exact spelling and capitalization that you encountered the file with.
+- A file might be the result of ripping media that has no explicit filenames, so there might be no known filename
+- Optional, may not exist
 - May appear multiple times, so that a package can have multiple filenames
 - Allowed values
   - Any filename that would be valid on expectable filesystems like
@@ -105,27 +70,127 @@ TODO
 
 **Warning: Make sure to sanitize the filename(s) before using it in for display or writing files. This applies to any data, but do take special care for anything that touches your users' file systems.**
 
-# `version`
-TODO
-Can be anything, full author control... hopefully sortable
-
-# `game`
+## `game`
 - A game that this file is designed for or related to.
 - In general Quaddicted is primarily focused on Quake (1), but many files might be for other games too, e.g. texture packs, media or editors. Also how about supporting more Quakes :O
 - Optional, may not exist
 - May appear multiple times, so that a package can be used for, or be related to, multiple games
 - Allowed values
-  - Any lowercase ASCII characters?
+  - Any lowercase ASCII characters
 - Examples
   - `quake`
   - `quake2`
   - `doom`
   - `half-life`
-  - `<[666]/\*@>  ?`
+  - ``<[666]/`\*@‽>``
 
-# More random tag examples
+## `game_mode`
+- TODO is there an existing ontology?
+- Optional, may not exist
+- May appear multiple times, so that a package can be used for, or be related to, multiple game modes
+- Allowed values
+  - Any lowercase ASCII characters
+- Examples
+  - `singleplayer`
+  - `coop`
+  - `deathmatch`
+  - `ctf`
+  - ``<[666]/`\*@‽>``
+
+## `release_date`
+- The date at which the file was publicly released.
+- The exact release date might not be known, so it is allowed to specify just a year or year & month.
+- The exact release date might be hard to determine. We don't care about time zones. Try to use an official date, e.g. from a readme or a website where the - release happened.
+- The release date might be unknown for a package.
+- Optional, may not exist
+- Maybe only appear once, not multiple times
+- Allowed values
+  - `YYYY`
+  - `YYYY-MM`
+  - `YYYY-MM-DD`
+- Examples
+  - `1998`
+  - `2000-04`
+  - `2021-12-31`
+
+## `title`
+- The most appropriate title of the package.
+- If the author(s) specified a title, e.g. in a readme file, this title should be used.
+- Alternative titles can be stored in the `alternative_title` tag.
+- This tag should be used as main title for the package by frontends.
+- May only appear once, not multiple times
+- Allowed values
+  - Any printable characters plus space
+- Examples
+  - `foo`
+  - `Foo "baz" BaR`
+  - ``<[666]/`\*@‽>``
+  - `😇^`
+
+## type
+Todo
+- Optional, may not exist
+- May appear multiple times, so that a package might be of multiple types
+- Allowed values
+  - Any lowercase ASCII characters
+- Examples
+  - `map`
+  - `episode`
+  - `mappack`
+  - `mapjam`
+  - `speedmapping`
+  - `engine`
+  - `video`
+  - ``<[666]/`\*@>``
+
+# Package Management
+Tags related to package management and dependencies.
+
+## `depends`
+- TODO
+- Optional, may not exist
+- May appear multiple times, so that a package might depend on multiple other packages
+- Simple, with version, with ><=version
+
+## `provides`
+- TODO 
+- Optional, may not exist
+- May appear multiple times, so that a package might provide multiple things
+- Simple and with versionnumber
+
+## `release_group`
+- TODO Bad Name...
+- Optional, may not exist
+- May appear multiple times, so that a package might be part of multiple release groups
+
+## `version`
+- TODO 
+- Can be anything, full author control... hopefully sortable 
+- Optional, may not exist
+- Maybe only appear once, not multiple times
+
+# Below is thoughts, ideas, potential examples with no actual usage yet
+
 - `commercial=true`
 - `format=opus`, `format=bsp29`, `format=map`, `format=valve220`, `format=qkm`
 - `monsters:nightmare:124`
 
+## Qualifiers
+### `author:ROLE`
+- TODO
+- e.g. `author:music=foo`, `author:models=bar`, `author:story=baz`
 
+### link
+- TODO
+- `link:homepage`
+- `link:review`
+- `link:playthrough`
+
+## `alternative_title`
+- Can be used to store alternative titles for a package, e.g. if a package is known under a nickname or had a well-known working title that people continue(d) to use after the release.
+- May appear multiple times, so that a package can have multiple alternative titles
+- Allowed values
+  - Any printable characters plus space
+- Examples
+  - `foo - the fooing`
+  - `Foo legacy`
