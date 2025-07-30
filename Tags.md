@@ -6,6 +6,8 @@ The leftmost `=` character separates _key_ and _value_.
 There may exist `=` characters in the _value_.  
 The _key_ may contain the characters `a-z0-9_:`.  
 
+Tags are unordered.
+
 ## Qualifiers
 If the _key_ contains one or more `:` characters, the strings between or after the `:` describe a qualification or hierarchy in specialisation from left to right. The leftmost part is the main _key_. E.g. `author:music=foo`, `sources:maps:license=WTFPL`, `general_group:some_qualifier:extra_qualifier`. OpenStreetMap calls this concept [namespacing](https://wiki.openstreetmap.org/wiki/Namespace).
 
