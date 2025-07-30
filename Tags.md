@@ -1,11 +1,26 @@
+# Tags
 Similar to [OpenStreetMap](https://wiki.openstreetmap.org/wiki/Map_features).
 
-The same tag might have a different meaning for different types of files. E.g. size or style can imply different meanings for a map or an engine.
+A _tag_ is a string containing at least 3 characters, one of them must be a `=` character surrounded by characters.  
+The leftmost `=` character separates _key_ and _value_.  
+There may exist `=` characters in the _value_.  
+The _key_ may contain the characters `a-z0-9_:`.  
 
-## Security considerations
+## Qualifiers
+If the _key_ contains one or more `:` characters, the strings between or after the `:` describe a qualification or hierarchy in specialisation from left to right. The leftmost part is the main _key_. E.g. `author:music=foo`, `sources:maps:license=WTFPL`, `general_group:some_qualifier:extra_qualifier`. OpenStreetMap calls this concept [namespacing](https://wiki.openstreetmap.org/wiki/Namespace).
+
+- For some _keys_ it can be fine to aggregate all _values_ regardless of their _key_ suffixes, e.g. showing all kinds of `author:*`s as a package as some kind of generic "authors". For other _keys_ this can be dangerous, e.g. you should not aggregate different licenses of a package as that might give the impression that the whole package is licensed in a certain way, even if that is not actually the case.
+- If your tool cannot handle certain kinds of qualifiers, best just display the whole `tag` verbatim without any fancy formatting
+- The same _tags_ might have different meanings for different types of files. E.g. `size` or `style` can mean different things for a map versus an engine. 
+
+## Parsing tags programmatically
+- Separate the _tag_ string into _key_ and _value_ by splitting it at the leftmost `=` character
+- Separate the _key_ into its "specialisations" by splitting it at every `:` character
+
+# Security considerations
 Clients must make sure they handle the data safely. For example web clients must protect against XSS or SQL injection on their own, applications must handle filenames safely (e.g. don't allow maliciously crafted paths to overwrite files, don't crash if the local filesystem does not support a filename, etc.).
 
-We plan to have some automated attempts at sanitation but **the data must not be trusted**.
+We plan to have some automated attempts at sanitization but **the data must not be trusted**.
 
 # `release_date`
 - The date at which the file was publicly released.
