@@ -6,7 +6,7 @@ The leftmost `=` character separates _key_ and _value_.
 There may exist `=` characters in the _value_.  
 The _key_ may contain the characters `a-z0-9_:`.  
 
-Tags are unordered.
+Tags are unordered. The Quaddicted API probably returns them in alphabetical order but don't rely on that.
 
 ## Qualifiers
 If the _key_ contains one or more `:` characters, the strings between or after the `:` describe a qualification or hierarchy in specialisation from left to right. The leftmost part is the main _key_. E.g. `author:music=foo`, `sources:maps:license=WTFPL`, `general_group:some_qualifier:extra_qualifier`. OpenStreetMap calls this concept [namespacing](https://wiki.openstreetmap.org/wiki/Namespace).
@@ -33,11 +33,12 @@ These tags should exist for pretty much every package.
 - Do not use a person's real name unless they used it in a readme file of the package, use it as their handle or explicitly expressed a wish for it to be used.
 - It can make sense to check if the author's name already exists for other packages and use the exact same spelling.
 - An author might be unknown for a package.
-- Optional, may not exist
-- May appear multiple times, so that a package can have multiple authors
-- Allowed values
+- Cardinality:
+  - Optional, may not exist
+  - May appear multiple times, so that a package can have multiple authors
+- Allowed values:
   - Any printable characters plus space
-- Examples
+- Examples:
   - `czg`
   - `Foo "baz" BaR`
   - ``<[666]/`\*@‽>``
@@ -50,16 +51,17 @@ These tags should exist for pretty much every package.
 - Do not invent new filenames.
 - Use the exact spelling and capitalization that you encountered the file with.
 - A file might be the result of ripping media that has no explicit filenames, so there might be no known filename
-- Optional, may not exist
-- May appear multiple times, so that a package can have multiple filenames
-- Allowed values
+- Cardinality:
+  - Optional, may not exist
+  - May appear multiple times, so that a package can have multiple filenames
+- Allowed values:
   - Any filename that would be valid on expectable filesystems like
     - DOS? FAT16/FAT32, NTFS etc
     - ext2/3/4 etc
     - MacOS whatever
     - etc
     - Amiga, Saturn, N64, PlayStation, ... does this make sense?
-- Examples
+- Examples:
   - `foo.zip`
   - `Ba4.eXe`
   - `\%€:@\*`
@@ -73,11 +75,12 @@ These tags should exist for pretty much every package.
 ## `game`
 - A game that this file is designed for or related to.
 - In general Quaddicted is primarily focused on Quake (1), but many files might be for other games too, e.g. texture packs, media or editors. Also how about supporting more Quakes :O
-- Optional, may not exist
-- May appear multiple times, so that a package can be used for, or be related to, multiple games
-- Allowed values
+- Cardinality:
+  - Optional, may not exist
+  - May appear multiple times, so that a package can be used for, or be related to, multiple games
+- Allowed values:
   - Any lowercase ASCII characters
-- Examples
+- Examples:
   - `quake`
   - `quake2`
   - `doom`
@@ -85,9 +88,10 @@ These tags should exist for pretty much every package.
   - ``<[666]/`\*@‽>``
 
 ## `game_mode`
-- TODO is there an existing ontology?
-- Optional, may not exist
-- May appear multiple times, so that a package can be used for, or be related to, multiple game modes
+- TODO is there an existing ontology for this?
+- Cardinality:
+  - Optional, may not exist
+  - May appear multiple times, so that a package can be used for, or be related to, multiple game modes
 - Allowed values
   - Any lowercase ASCII characters
 - Examples
@@ -102,13 +106,14 @@ These tags should exist for pretty much every package.
 - The exact release date might not be known, so it is allowed to specify just a year or year & month.
 - The exact release date might be hard to determine. We don't care about time zones. Try to use an official date, e.g. from a readme or a website where the - release happened.
 - The release date might be unknown for a package.
-- Optional, may not exist
-- Maybe only appear once, not multiple times
-- Allowed values
+- Cardinality:
+  - Optional, may not exist
+  - Maybe only appear once, not multiple times
+- Allowed values:
   - `YYYY`
   - `YYYY-MM`
   - `YYYY-MM-DD`
-- Examples
+- Examples:
   - `1998`
   - `2000-04`
   - `2021-12-31`
@@ -118,22 +123,24 @@ These tags should exist for pretty much every package.
 - If the author(s) specified a title, e.g. in a readme file, this title should be used.
 - Alternative titles can be stored in the `alternative_title` tag.
 - This tag should be used as main title for the package by frontends.
-- May only appear once, not multiple times
-- Allowed values
+- Cardinality:
+  - May only appear once, not multiple times
+- Allowed values:
   - Any printable characters plus space
-- Examples
+- Examples:
   - `foo`
   - `Foo "baz" BaR`
   - ``<[666]/`\*@‽>``
   - `😇^`
 
 ## type
-Todo
-- Optional, may not exist
-- May appear multiple times, so that a package might be of multiple types
-- Allowed values
+Todo, kind of messy already but might be ok to build upon
+- Cardinality:
+  - Optional, may not exist
+  - May appear multiple times, so that a package might be of multiple types
+- Allowed values:
   - Any lowercase ASCII characters
-- Examples
+- Examples:
   - `map`
   - `episode`
   - `mappack`
@@ -148,29 +155,36 @@ Tags related to package management and dependencies.
 
 ## `depends`
 - TODO
-- Optional, may not exist
-- May appear multiple times, so that a package might depend on multiple other packages
-- Simple, with version, with ><=version
+- Simple
+- with version
+- with ><=version
+- Cardinality:
+  - Optional, may not exist
+  - May appear multiple times, so that a package might depend on multiple other packages
+
 
 ## `provides`
 - TODO 
-- Optional, may not exist
-- May appear multiple times, so that a package might provide multiple things
-- Simple and with versionnumber
+- Simple
+- with versionnumber
+- Cardinality:
+  - Optional, may not exist
+  - May appear multiple times, so that a package might provide multiple things
 
 ## `release_group`
 - TODO Bad Name...
-- Optional, may not exist
-- May appear multiple times, so that a package might be part of multiple release groups
+- Cardinality:
+  - Optional, may not exist
+  - May appear multiple times, so that a package might be part of multiple release groups
 
 ## `version`
 - TODO 
-- Can be anything, full author control... hopefully sortable 
-- Optional, may not exist
-- Maybe only appear once, not multiple times
+- Can be anything, full author control... hopefully sortable
+- Cardinality:
+  - Optional, may not exist
+  - Maybe only appear once, not multiple times
 
 # Below is thoughts, ideas, potential examples with no actual usage yet
-
 - `commercial=true`
 - `format=opus`, `format=bsp29`, `format=map`, `format=valve220`, `format=qkm`
 - `monsters:nightmare:124`
