@@ -68,7 +68,6 @@ These tags should exist for pretty much every package.
   - `Ba4.eXe`
   - `\%€:@\*`
   - `CON`
-  - `..`
   - ` Space in front and end`
   - `.dots.`
 
