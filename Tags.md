@@ -39,7 +39,7 @@ These tags should exist for pretty much every package.
   - Optional, may not exist
   - May appear multiple times, so that a package can have multiple authors
 - Allowed values:
-  - Any printable characters plus space
+  - Any printable characters plus space (space must not be leading or trailing)
 - Examples:
   - `czg`
   - `Foo "baz" BaR`
@@ -81,7 +81,7 @@ These tags should exist for pretty much every package.
   - Optional, may not exist
   - May appear multiple times, so that a package can be used for, or be related to, multiple games
 - Allowed values:
-  - Any lowercase ASCII characters
+  - Any printable lowercase ASCII characters
 - Examples:
   - `quake`
   - `quake2`
@@ -95,7 +95,7 @@ These tags should exist for pretty much every package.
   - Optional, may not exist
   - May appear multiple times, so that a package can be used for, or be related to, multiple game modes
 - Allowed values
-  - Any lowercase ASCII characters
+  - Any printable lowercase ASCII characters
 - Examples
   - `singleplayer`
   - `coop`
@@ -128,7 +128,7 @@ These tags should exist for pretty much every package.
 - Cardinality:
   - May only appear once, not multiple times
 - Allowed values:
-  - Any printable characters plus space
+  - Any printable characters plus space (space must not be leading or trailing)
 - Examples:
   - `foo`
   - `Foo "baz" BaR`
@@ -141,7 +141,7 @@ Todo, kind of messy already but might be ok to build upon
   - Optional, may not exist
   - May appear multiple times, so that a package might be of multiple types
 - Allowed values:
-  - Any lowercase ASCII characters
+  - Any printable lowercase ASCII characters
 - Examples:
   - `map`
   - `episode`
@@ -206,7 +206,7 @@ Tags related to package management and dependencies.
 - Can be used to store alternative titles for a package, e.g. if a package is known under a nickname or had a well-known working title that people continue(d) to use after the release.
 - May appear multiple times, so that a package can have multiple alternative titles
 - Allowed values
-  - Any printable characters plus space
+  - Any printable characters plus space (space must not be leading or trailing)
 - Examples
   - `foo - the fooing`
   - `Foo legacy`
