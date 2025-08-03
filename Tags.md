@@ -205,7 +205,7 @@ Tags related to package management and dependencies.
 - Can be used to store alternative titles for a package, e.g. if a package is known under a nickname or had a well-known working title that people continue(d) to use after the release.
 - May appear multiple times, so that a package can have multiple alternative titles
 - Allowed values
-  - Any printable characters plus space (space must not be leading or trailing)
+  - Same as for `title`
 - Examples
   - `foo - the fooing`
   - `Foo legacy`
