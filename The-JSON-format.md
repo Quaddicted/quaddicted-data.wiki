@@ -21,7 +21,7 @@ This page describes the JSON format that Quaddicted uses to be able to describe 
 - `install`: Instructions for automated installation TODO document
 - `json_version`: A version tag to indicate changes in the "standard" structure of the JSON document, not well maintained so far.
 - `tags`: A list of key=value pairs used for any other information about the file, e.g. a title, authors, a release date, etc. See [Tags](tags) for more information.
-- `urls`: A list of download locations of the file as URLs
+- `urls`: A list of download locations of the file as URLs, not necessarily hosted on quaddicted.com
 
 ## Example
 ```
