@@ -2,7 +2,7 @@ This page describes the JSON format that Quaddicted uses to be able to describe 
 
 - We use an indentation of 1 space
 - JSON documents in this repository should end with a single newline
-- The names/keys are ordered alphabetically
+- The names/keys are ordered alphabetically (in this repo, not necessarily when returned by an API)
 
 # The bare minimum
 - `bytes`: The size of the file in bytes, as integer
@@ -17,7 +17,7 @@ This page describes the JSON format that Quaddicted uses to be able to describe 
 
 # Optional, common top-level keys
 - `description`: A short and objective description of the file.
-- files: Details on files within the file, if applicable. Each file's key is its path inside the main file, e.g. `dirA/dirB/foo.ext`. Keys: `bytes`, `sha256`, `timestamp` if available, `files` if more files inside this file exist (e.g. for files within a ZIP file within a PAK file).
+- `files`: Details on files within the file, if applicable. Each file's key is its path inside the main file, e.g. `dirA/dirB/foo.ext`. Keys: `bytes`, `sha256`, `timestamp` if available, `files` if more files inside this file exist (e.g. for files within a ZIP file within a PAK file).
 - `install`: Instructions for automated installation TODO document
 - `json_version`: A version tag to indicate changes in the "standard" structure of the JSON document, not well maintained so far.
 - `tags`: A list of key=value pairs used for any other information about the file, e.g. a title, authors, a release date, etc. See [Tags](tags) for more information.
@@ -41,7 +41,7 @@ This page describes the JSON format that Quaddicted uses to be able to describe 
   }
  },
  "install": {
-  "extract": "{base}/id1/maps/"
+  "extract": "/id1/maps/"
  },
  "json_version": "2025.09.27",
  "sha256": "4319614d3b169b1e85caa25eed557d2f3f8f6294710dd02a6bf964917935754e",
@@ -65,4 +65,4 @@ This page describes the JSON format that Quaddicted uses to be able to describe 
 }
 ```
 
-You might see files with more than these top-level keys, but please consider that optional and temporary.
+You might see files with more than these top-level keys, but please consider those optional and ephemeral.
