@@ -46,6 +46,9 @@ These tags should exist for pretty much every package.
   - `Foo "baz" BaR`
   - ``<[666]/`\*@‽>``
   - `😇^`
+  - `"a`
+  - `b'`
+  - `a"'b`
 
 ## `filename`
 - A filename is or was publicly used for the file.
@@ -134,6 +137,9 @@ These tags should exist for pretty much every package.
   - `Foo "baz" BaR`
   - ``<[666]/`\*@‽>``
   - `😇^`
+  - `"a`
+  - `b'`
+  - `a"'b`
 
 ## type
 Todo, kind of messy already but might be ok to build upon
