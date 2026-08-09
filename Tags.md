@@ -7,6 +7,7 @@ There may exist `=` characters in the _value_.
 The _key_ may contain the characters `a-z0-9_:`.  
 The _key_ must contain at least one `a-z` character.  
 The _key_ must not start or end with a `:` character.  
+The _key_ must not start with a number.  
 
 Tags are unordered. The Quaddicted API probably returns them in alphabetical order but don't rely on that.
 
