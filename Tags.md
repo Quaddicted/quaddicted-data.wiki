@@ -90,7 +90,7 @@ These tags should exist for pretty much every package.
   - `quake2`
   - `doom`
   - `half-life`
-  - ``<[666]/`\*@‽>``
+  - ``<[666]/`\*@>``
 
 ## `game_mode`
 - TODO is there an existing ontology for this?
