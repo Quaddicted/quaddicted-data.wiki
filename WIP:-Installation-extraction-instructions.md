@@ -21,31 +21,35 @@ All keys and values should start with a slash `/`:
 
 For example:
 
-`"extractmapping": {`
- `"/": "/24h_jam/maps/",`
- `"/24h_jam/24hjam.png": "/24h_jam/24jam.png",`
- `"/24h_jam/env/": "/24h_jam/gfx/env/"`
-`}`
+```
+"extractmapping": {
+ "/": "/24h_jam/maps/",
+ "/24h_jam/24hjam.png": "/24h_jam/24jam.png",
+ "/24h_jam/env/": "/24h_jam/gfx/env/"
+}
+```
 
 Above example would be extracted like this:
 
-`/24h_jam/24h_mukor-compile.map -> /24h_jam/maps/24h_mukor-compile.map`
-`/24h_jam/24h_mukor.lit -> /24h_jam/maps/24h_mukor.lit`
-`/24h_jam/24h_mukor.txt -> /24h_jam/maps/24h_mukor.txt`
-`/24h_jam/24h_naitelveni.bsp -> /24h_jam/maps/24h_naitelveni.bsp`
-`/24h_jam/24h_naitelveni.lit -> /24h_jam/maps/24h_naitelveni.lit`
-`/24h_jam/24h_naitelveni.map -> /24h_jam/maps/24h_naitelveni.map`
-`/24h_jam/24h_newhouse.bsp -> /24h_jam/maps/24h_newhouse.bsp`
-`/24h_jam/24h_newhouse.lit -> /24h_jam/maps/24h_newhouse.lit`
-`/24h_jam/24h_newhouse.map -> /24h_jam/maps/24h_newhouse.map`
-`/24h_jam/24hjam.png -> /24h_jam/24jam.png`
-`/24h_jam/24hrs_mukor.bsp -> /24h_jam/maps/24hrs_mukor.bsp`
-`/24h_jam/env/moonhigh_bk.tga -> /24h_jam/gfx/env/moonhigh_bk.tga`
-`/24h_jam/env/moonhigh_dn.tga -> /24h_jam/gfx/env/moonhigh_dn.tga`
-`/24h_jam/env/moonhigh_ft.tga -> /24h_jam/gfx/env/moonhigh_ft.tga`
-`/24h_jam/env/moonhigh_lf.tga -> /24h_jam/gfx/env/moonhigh_lf.tga`
-`/24h_jam/env/moonhigh_rt.tga -> /24h_jam/gfx/env/moonhigh_rt.tga`
-`/24h_jam/env/moonhigh_up.tga -> /24h_jam/gfx/env/moonhigh_up.tga`
+```
+/24h_jam/24h_mukor-compile.map -> /24h_jam/maps/24h_mukor-compile.map
+/24h_jam/24h_mukor.lit -> /24h_jam/maps/24h_mukor.lit
+/24h_jam/24h_mukor.txt -> /24h_jam/maps/24h_mukor.txt
+/24h_jam/24h_naitelveni.bsp -> /24h_jam/maps/24h_naitelveni.bsp
+/24h_jam/24h_naitelveni.lit -> /24h_jam/maps/24h_naitelveni.lit
+/24h_jam/24h_naitelveni.map -> /24h_jam/maps/24h_naitelveni.map
+/24h_jam/24h_newhouse.bsp -> /24h_jam/maps/24h_newhouse.bsp
+/24h_jam/24h_newhouse.lit -> /24h_jam/maps/24h_newhouse.lit
+/24h_jam/24h_newhouse.map -> /24h_jam/maps/24h_newhouse.map
+/24h_jam/24hjam.png -> /24h_jam/24jam.png
+/24h_jam/24hrs_mukor.bsp -> /24h_jam/maps/24hrs_mukor.bsp
+/24h_jam/env/moonhigh_bk.tga -> /24h_jam/gfx/env/moonhigh_bk.tga
+/24h_jam/env/moonhigh_dn.tga -> /24h_jam/gfx/env/moonhigh_dn.tga
+/24h_jam/env/moonhigh_ft.tga -> /24h_jam/gfx/env/moonhigh_ft.tga
+/24h_jam/env/moonhigh_lf.tga -> /24h_jam/gfx/env/moonhigh_lf.tga
+/24h_jam/env/moonhigh_rt.tga -> /24h_jam/gfx/env/moonhigh_rt.tga
+/24h_jam/env/moonhigh_up.tga -> /24h_jam/gfx/env/moonhigh_up.tga
+```
 
 ### Example code
 
