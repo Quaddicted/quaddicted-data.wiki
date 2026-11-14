@@ -19,7 +19,31 @@ All keys and values should start with a slash `/`:
 - The leading slash `/` in the _key_ means the root of the (source) archive.
 - The leading slash `/` in the _value_ references the Quake directory (e.g. where `quake.exe` and the `id1` directory are). Of course clients may interpret this however they like.
 
-For example:
+For example for https://github.com/Quaddicted/quaddicted-data/blob/main/json/by-sha256/87/8769d2a9785f2ec4e9232ce0b3bd595b1243cdb5a6bf47e697eb71698252ff6a.json
+
+```
+# just the keys (=paths) from the files mapping:
+files = [
+    "24h_jam/",
+    "24h_jam/24h_mukor-compile.map",
+    "24h_jam/24h_mukor.lit",
+    "24h_jam/24h_mukor.txt",
+    "24h_jam/24h_naitelveni.bsp",
+    "24h_jam/24h_naitelveni.lit",
+    "24h_jam/24h_naitelveni.map",
+    "24h_jam/24h_newhouse.bsp",
+    "24h_jam/24h_newhouse.lit",
+    "24h_jam/24h_newhouse.map",
+    "24h_jam/24hjam.png",
+    "24h_jam/24hrs_mukor.bsp",
+    "24h_jam/env/moonhigh_bk.tga",
+    "24h_jam/env/moonhigh_dn.tga",
+    "24h_jam/env/moonhigh_ft.tga",
+    "24h_jam/env/moonhigh_lf.tga",
+    "24h_jam/env/moonhigh_rt.tga",
+    "24h_jam/env/moonhigh_up.tga",
+]
+```
 
 ```
 "extractmapping": {
@@ -52,16 +76,31 @@ Above example would be extracted like this:
 ```
 
 ### Example code
+```python
+from contextlib import suppress
+from pathlib import Path
 
-`file` is a `pathlib.Path` object from the `files` mapping. `rules` is the `extractmapping` entries parsed as `pathlib.Path` objects.
 
-```
-def find_target_path(file: Path, rules: dict[Path, Path|None]) -> Optional[Path]:
+def find_target_path(file: Path, rules: dict[Path, Path | None]) -> Path | None:
+    """Returns the designated target path for the specified file.
+
+    All paths must use leading slashes.
+
+    Note: pathlib.Path does not differentiate between files and directories. Make sure
+          you filter out directories from the "files" mapping before using this function.
+
+    Args:
+        file: Absolute path to a file
+        rules: Mapping of source files to target paths
+    """
     # most specific matching rule wins (=longest matching path)
     with suppress(KeyError):
         return rules[file]  # file-specific rule if exist
 
-    matching_rules = [rule_from for rule_from in rules.keys() if rule_from in file.parents]
+    matching_rules = [
+        rule_from for rule_from in rules.keys() if rule_from in file.parents
+    ]
+    print(matching_rules)
     if not matching_rules:
         return None
 
@@ -69,4 +108,37 @@ def find_target_path(file: Path, rules: dict[Path, Path|None]) -> Optional[Path]
     most_specific_rule = sorted_rules[0]
 
     return rules[most_specific_rule] / file.name
+
+
+def find_target_paths(
+    files: list[str], extractmapping: dict[str, str | None]
+) -> dict[Path, Path]:
+
+    # Files in the metadata are without leading slashes, so we add them here for compatibility with the rules
+    # Also we do not want to create (empty) directories, only those required by the rules
+    files = [Path("/" + file) for file in files if not file.endswith("/")]
+
+    # Collect the rules, making sure that ignore rules (target is None) are handled correctly
+    rules = {
+        Path(rule_from): Path(rule_to) if rule_to else None
+        for (rule_from, rule_to) in extractmapping.items()
+    }
+
+    file_target_paths = {}
+    for file in files:
+        target_path = find_target_path(file, rules)
+        if target_path:
+            file_target_paths[file] = target_path
+        else:
+            print(
+                f"No target path specified for {file}. Maybe on purpose, maybe an oversight?"
+            )
+
+    return file_target_paths
+
+
+if __name__ == "__main__":
+    file_target_paths = find_target_paths(files, extractmapping)
+    for file, target_path in file_target_paths.items():
+        print(f"{file} -> {target_path}")
 ```
