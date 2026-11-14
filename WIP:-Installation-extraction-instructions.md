@@ -48,7 +48,7 @@ files = [
 ```
 "extractmapping": {
  "/": "/24h_jam/maps/",
- "/24h_jam/24hjam.png": "/24h_jam/24jam.png",
+ "/24h_jam/24hjam.png": "/24h_jam/24hjam.png",
  "/24h_jam/env/": "/24h_jam/gfx/env/"
 }
 ```
