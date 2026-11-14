@@ -97,9 +97,7 @@ def find_target_path(file: Path, rules: dict[Path, Path | None]) -> Path | None:
     with suppress(KeyError):
         return rules[file]  # file-specific rule if exist
 
-    matching_rules = [
-        rule_from for rule_from in rules.keys() if rule_from in file.parents
-    ]
+    matching_rules = [rule_from for rule_from in rules.keys() if rule_from in file.parents]
     print(matching_rules)
     if not matching_rules:
         return None
@@ -110,19 +108,14 @@ def find_target_path(file: Path, rules: dict[Path, Path | None]) -> Path | None:
     return rules[most_specific_rule] / file.name
 
 
-def find_target_paths(
-    files: list[str], extractmapping: dict[str, str | None]
-) -> dict[Path, Path]:
+def find_target_paths(files: list[str], extractmapping: dict[str, str | None]) -> dict[Path, Path]:
 
     # Files in the metadata are without leading slashes, so we add them here for compatibility with the rules
     # Also we do not want to create (empty) directories, only those required by the rules
     files = [Path("/" + file) for file in files if not file.endswith("/")]
 
     # Collect the rules, making sure that ignore rules (target is None) are handled correctly
-    rules = {
-        Path(rule_from): Path(rule_to) if rule_to else None
-        for (rule_from, rule_to) in extractmapping.items()
-    }
+    rules = {Path(rule_from): Path(rule_to) if rule_to else None for (rule_from, rule_to) in extractmapping.items()}
 
     file_target_paths = {}
     for file in files:
@@ -130,9 +123,7 @@ def find_target_paths(
         if target_path:
             file_target_paths[file] = target_path
         else:
-            print(
-                f"No target path specified for {file}. Maybe on purpose, maybe an oversight?"
-            )
+            print(f"No target path specified for {file}. Maybe on purpose, maybe an oversight?")
 
     return file_target_paths
 
