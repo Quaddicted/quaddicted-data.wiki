@@ -17,8 +17,8 @@ This page describes the JSON format that Quaddicted uses to be able to describe 
 
 # Optional, common top-level keys
 - `description`: A short and objective description of the file.
-- `files`: Details on files within the file, if applicable. Each file's key is its path inside the main file, e.g. `dirA/dirB/foo.ext`. Keys: `bytes`, `sha256`, `timestamp` if available, `files` if more files inside this file exist (e.g. for files within a ZIP file within a PAK file).
-- `install`: Instructions for automated installation TODO document
+- `files`: Details on files within the file, if applicable. Each file's key is its path inside the main file, e.g. `dirA/dirB/foo.ext`. Keys: `bytes`, `sha256`, `timestamp` if available, `files` if more files inside this file exist (e.g. for files within a ZIP file within a PAK file). Directories can be denoted with a trailing forward slash `/`.
+- `install`: Instructions for automated installation TODO document, see https://github.com/Quaddicted/quaddicted-data/wiki/WIP:-Installation-extraction-instructions
 - `json_version`: A version tag to indicate changes in the "standard" structure of the JSON document, not well maintained so far.
 - `tags`: A list of key=value pairs used for any other information about the file, e.g. a title, authors, a release date, etc. See [Tags](tags) for more information.
 - `urls`: A list of download locations of the file as URLs, not necessarily hosted on quaddicted.com
